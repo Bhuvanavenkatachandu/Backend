@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Backend Step by Step - My FastAPI Project</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --line: #dbe3ee;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --code-bg: #1e293b;
+      --code-ink: #e5eef8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--ink); background: var(--bg); }
+    header { background: linear-gradient(135deg, #0f766e, #134e4a); color: #fff; padding: 40px 20px 32px; text-align: center; }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; color: #d7f3ef; font-size: 1.05rem; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 60px; }
+    nav { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-top: -22px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); position: relative; }
+    nav h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    nav ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; }
+    nav li { margin: 4px 0; }
+    nav a { color: #0b5f58; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px 24px 10px; margin-top: 22px; }
+    h2 { margin-top: 0; color: #134e4a; border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px; }
+    h3 { color: #1f4b47; margin-bottom: 6px; }
+    p { margin: 10px 0; }
+    .muted { color: var(--muted); }
+    .note { background: #f0fbf9; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 4px; margin: 14px 0; }
+    .warn { background: #fffaf0; border-left: 4px solid #e6a700; padding: 12px 14px; border-radius: 4px; margin: 14px 0; }
+    .step-badge { display: inline-block; background: #0f766e; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.3px; }
+    code { background: #eef2f7; padding: 2px 6px; border-radius: 4px; font-family: Consolas, "Courier New", monospace; font-size: 0.95em; }
+    pre { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; line-height: 1.55; border: 1px solid #334155; }
+    pre code { background: transparent; padding: 0; color: inherit; }
+    .file-label { display: inline-block; margin: 10px 0 6px; font-size: 0.85rem; font-weight: 700; color: #0f5f58; background: var(--accent-soft); padding: 4px 10px; border-radius: 20px; border: 1px solid #cfecea; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 14px 0 18px; }
+    .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: #fbfdff; }
+    .card h4 { margin: 0 0 6px; color: #134e4a; }
+    .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f0f7f6; color: #134e4a; }
+    .method { display: inline-block; font-weight: 700; font-size: 0.8rem; padding: 3px 8px; border-radius: 4px; min-width: 56px; text-align: center; }
+    .post { background: #dcfce7; color: #166534; }
+    .get { background: #dbeafe; color: #1d4ed8; }
+    .put { background: #fef3c7; color: #92400e; }
+    .delete { background: #fee2e2; color: #b91c1c; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; font-size: 0.95rem; }
+    .flow .step { background: #f0fbf9; border: 1px solid #bfe3de; padding: 8px 12px; border-radius: 6px; font-weight: 600; color: #134e4a; }
+    .flow .arrow { color: #6b7280; font-weight: 700; }
+    .path { color: #0b5f58; font-weight: 600; }
+    footer { text-align: center; color: var(--muted); padding: 28px 10px 10px; font-size: 0.9rem; }
+    @media (max-width: 700px) { nav ol { columns: 1; } header h1 { font-size: 1.6rem; } section { padding: 18px 16px 8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Learn Backend Step by Step</h1>
+    <p>From project creation to running your API &mdash; based on your own FastAPI Users project.</p>
+  </header>
+
+  <div class="wrap">
+    <nav>
+      <h2>Step-by-step roadmap (creation &rarr; execution)</h2>
+      <ol>
+        <li><a href="#overview">Understand the big picture</a></li>
+        <li><a href="#step1">Create the project &amp; install packages</a></li>
+        <li><a href="#step2">Configure environment (.env)</a></li>
+        <li><a href="#step3">Set up the database connection</a></li>
+        <li><a href="#step4">Create the database model</a></li>
+        <li><a href="#step5">Create the schemas</a></li>
+        <li><a href="#step6">Create the routes (CRUD API)</a></li>
+        <li><a href="#step7">Connect everything in main.py</a></li>
+        <li><a href="#step8">Run migrations</a></li>
+        <li><a href="#step9">Start the server (execution)</a></li>
+        <li><a href="#step10">Test the API endpoints</a></li>
+        <li><a href="#flow">See the full request flow</a></li>
+        <li><a href="#glossary">Quick glossary</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview">
+      <h2><span class="step-badge">OVERVIEW</span> The big picture</h2>
+      <p>This project is a small <strong>backend API</strong> for managing users. A backend runs on a server: it receives requests, applies rules, talks to a database, and sends back responses.</p>
+      <div class="grid">
+        <div class="card"><h4>FastAPI</h4><p>The web framework. It defines routes (URLs) and handles HTTP requests/responses.</p></div>
+        <div class="card"><h4>SQLAlchemy</h4><p>The ORM. It lets you work with database tables using Python classes instead of raw SQL.</p></div>
+        <div class="card"><h4>Pydantic</h4><p>Validates incoming data and shapes outgoing data (schemas).</p></div>
+        <div class="card"><h4>PostgreSQL + Alembic</h4><p>PostgreSQL stores data. Alembic manages database migrations (schema changes).</p></div>
+      </div>
+      <div class="note"><strong>Goal:</strong> build a Users API with full CRUD (Create, Read, Update, Delete), then run and test it.</div>
+    </section>
+
+    <section id="step1">
+      <h2><span class="step-badge">STEP 1</span> Create the project &amp; install packages</h2>
+      <p>Start by creating a project folder and a virtual environment, then install the required packages.</p>
+      <h3>1.1 Create folder and virtual environment</h3>
+      <pre><code>mkdir Backend
+cd Backend
+python -m venv venv
+source venv/bin/activate</code></pre>
+      <p class="muted">On macOS/Linux use <code>source venv/bin/activate</code>. On Windows use <code>venv\Scripts\activate</code>.</p>
+
+      <h3>1.2 Install dependencies</h3>
+      <pre><code>pip install fastapi uvicorn sqlalchemy psycopg2-binary python-dotenv alembic pydantic</code></pre>
+      <p>Your project also keeps them in <code>requirements.txt</code> so anyone can install the same ones:</p>
+      <div class="file-label">requirements.txt</div>
+      <pre><code>alembic==1.20.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.166.0
+h11==0.16.0
+idna==3.21
+Mako==1.4.3
+MarkupSafe==3.0.4
+opentelemetry-api==1.46.1
+psycopg2-binary==2.9.13
+pydantic==2.14.4
+pydantic_core==2.50.5
+python-dotenv==1.2.4
+SQLAlchemy==2.1.10
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.56.0</code></pre>
+      <p>To install from this file:</p>
+      <pre><code>pip install -r requirements.txt</code></pre>
+
+      <h3>1.3 Create the project structure</h3>
+      <pre><code>Backend/
+├── .env                    # Secret settings (DATABASE_URL)
+├── requirements.txt        # Python packages
+├── alembic.ini             # Alembic config
+├── alembic/                # Migration files
+└── app/
+    ├── main.py             # App entry point
+    ├── config/
+    │   └── database.py     # DB connection
+    ├── models/
+    │   └── user.py         # DB table model
+    ├── schemas/
+    │   └── user.py         # Request/response schemas
+    └── routers/
+        └── user.py         # API routes</code></pre>
+      <div class="note"><strong>Why this structure?</strong> Each file has one job. This makes the backend easier to read, debug, and grow.</div>
+    </section>
+
+    <section id="step2">
+      <h2><span class="step-badge">STEP 2</span> Configure environment (.env)</h2>
+      <p>Store secrets like the database URL in a <code>.env</code> file instead of hard-coding them in Python.</p>
+      <div class="file-label">.env</div>
+      <pre><code>DATABASE_URL=postgresql://username:password@localhost:5432/your_db_name</code></pre>
+      <ul>
+        <li><code>username</code> / <code>password</code> &mdash; your Postgres credentials.</li>
+        <li><code>localhost:5432</code> &mdash; where Postgres is running.</li>
+        <li><code>your_db_name</code> &mdash; the database name.</li>
+      </ul>
+      <div class="warn"><strong>Important:</strong> Never commit <code>.env</code> to git. Your <code>.gitignore</code> should include <code>.env</code> (yours does).</div>
+    </section>
+    <section id="step3">
+      <h2><span class="step-badge">STEP 3</span> Set up the database connection</h2>
+      <p>Create the database engine, session factory, and a dependency that gives each request a safe database session.</p>
+      <div class="file-label">app/config/database.py</div>
+      <pre><code>import os
+from dotenv import load_dotenv
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, declarative_base
+
+# Load variables from the local .env file into the environment.
+load_dotenv()
+
+# Read the Postgres connection string (e.g. postgresql://user:pass@host/db).
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+# The engine owns the connection pool. pool_pre_ping checks a connection
+# is still alive before handing it out.
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True
+)
+
+# Session factory: each request/operation creates its own short-lived session.
+sessionlocal = sessionmaker(
+    autocommit=False,  # we commit explicitly
+    autoflush=False,   # don't auto-flush pending objects before queries
+    bind=engine
+)
+
+# Base class that all ORM models (e.g. User) inherit from.
+Base = declarative_base()
+
+# FastAPI dependency: yields a session and guarantees it is closed afterwards.
+def get_db():
+    db = sessionlocal()
+    try:
+        yield db
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()</code></pre>
+      <h3>What this does</h3>
+      <ul>
+        <li><strong>engine</strong> &mdash; connects to PostgreSQL.</li>
+        <li><strong>sessionlocal</strong> &mdash; creates a new DB session when needed.</li>
+        <li><strong>Base</strong> &mdash; parent class for models (tables).</li>
+        <li><strong>get_db()</strong> &mdash; opens a session per request, rolls back on error, and always closes it.</li>
+      </ul>
+      <div class="note"><strong>Checkpoint:</strong> after this step, your app knows <em>how</em> to connect to the database.</div>
+    </section>
+
+    <section id="step4">
+      <h2><span class="step-badge">STEP 4</span> Create the database model</h2>
+      <p>A model is a Python class that represents a database table. Each attribute becomes a column.</p>
+      <div class="file-label">app/models/user.py</div>
+      <pre><code>from sqlalchemy import Column, Integer, String
+from app.config.database import Base
+
+# ORM model mapped to the "users" table.
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True, index=True)  # auto-increment primary key
+    name = Column(String(50), nullable=False)            # max 50 chars, required
+    age = Column(Integer, nullable=True)                # optional age</code></pre>
+      <h3>What this means</h3>
+      <ul>
+        <li><code>__tablename__ = "users"</code> &mdash; table name in Postgres.</li>
+        <li><code>id</code> &mdash; unique identifier (primary key).</li>
+        <li><code>name</code> &mdash; required text field.</li>
+        <li><code>age</code> &mdash; optional number.</li>
+      </ul>
+      <div class="note"><strong>Model = database shape.</strong> This defines how user data is stored.</div>
+    </section>
+
+    <section id="step5">
+      <h2><span class="step-badge">STEP 5</span> Create the schemas (validation)</h2>
+      <p>Schemas define what data the API accepts (input) and returns (output). They protect your API from bad data.</p>
+      <div class="file-label">app/schemas/user.py</div>
+      <pre><code>from pydantic import BaseModel, ConfigDict
+
+
+class UserCreate(BaseModel):
+    name: str
+    age: int | None = None
+
+
+class UserUpdate(BaseModel):
+    name: str
+    age: int | None = None
+
+
+class UserResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    age: int | None</code></pre>
+      <table>
+        <tr><th>Schema</th><th>Used when</th><th>Purpose</th></tr>
+        <tr><td><code>UserCreate</code></td><td>Creating a user (POST)</td><td>Validates the input body.</td></tr>
+        <tr><td><code>UserUpdate</code></td><td>Updating a user (PUT)</td><td>Validates update data.</td></tr>
+        <tr><td><code>UserResponse</code></td><td>Returning data</td><td>Controls what the API sends back (includes <code>id</code>).</td></tr>
+      </table>
+      <div class="note"><strong>Schema = API shape.</strong> If someone sends invalid data (like age = "abc"), FastAPI/Pydantic returns a clear validation error automatically.</div>
+    </section>
+
+    <section id="step6">
+      <h2><span class="step-badge">STEP 6</span> Create the routes (CRUD API)</h2>
+      <p>Routes connect an HTTP method + URL to a Python function. This is where your API behavior is defined.</p>
+      <div class="file-label">app/routers/user.py (router setup)</div>
+      <pre><code>from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy.orm import Session
+
+from app.config.database import get_db
+from app.models import User
+from app.schemas import UserCreate, UserUpdate, UserResponse
+
+router = APIRouter(prefix="/users", tags=["users"])</code></pre>
+      <p><code>prefix="/users"</code> means every endpoint below starts with <code>/users</code>.</p>
+
+      <h3>Routes summary</h3>
+      <table>
+        <tr><th>Method</th><th>Path</th><th>Action</th><th>Success</th></tr>
+        <tr><td><span class="method post">POST</span></td><td><code>/users/</code></td><td>Create a new user</td><td>201 Created</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/users/</code></td><td>List all users</td><td>200 OK</td></tr>
+        <tr><td><span class="method get">GET</span></td><td><code>/users/{user_id}</code></td><td>Get one user</td><td>200 OK</td></tr>
+        <tr><td><span class="method put">PUT</span></td><td><code>/users/{user_id}</code></td><td>Update a user</td><td>200 OK</td></tr>
+        <tr><td><span class="method delete">DELETE</span></td><td><code>/users/{user_id}</code></td><td>Delete a user</td><td>204 No Content</td></tr>
+      </table>
+
+      <h3>6.1 Create user (POST)</h3>
+      <pre><code>@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+def create_user(payload: UserCreate, db: Session = Depends(get_db)):
+    user = User(name=payload.name, age=payload.age)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user</code></pre>
+      <p>Accepts JSON input, validates it, saves to DB, returns the created user (with generated <code>id</code>).</p>
+
+      <h3>6.2 List users (GET)</h3>
+      <pre><code>@router.get("/", response_model=list[UserResponse])
+def list_users(db: Session = Depends(get_db)):
+    return db.query(User).order_by(User.id).all()</code></pre>
+      <p>Reads all users from the database and returns them as a list.</p>
+
+      <h3>6.3 Get one user (GET by id)</h3>
+      <pre><code>@router.get("/{user_id}", response_model=UserResponse)
+def get_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+    return user</code></pre>
+      <p>Uses the path parameter <code>user_id</code>. Returns 404 if the user doesn't exist.</p>
+
+      <h3>6.4 Update user (PUT)</h3>
+      <pre><code>@router.put("/{user_id}", response_model=UserResponse)
+def update_user(user_id: int, payload: UserUpdate, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    user.name = payload.name
+    user.age = payload.age
+    db.commit()
+    db.refresh(user)
+    return user</code></pre>
+      <p>Finds the user, changes values, saves, and returns the updated record.</p>
+
+      <h3>6.5 Delete user (DELETE)</h3>
+      <pre><code>@router.delete("/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
+
+    db.delete(user)
+    db.commit()
+    return None</code></pre>
+      <p>Finds the user, removes it, returns 204 (success with no body).</p>
+    </section>
+
+    <section id="step7">
+      <h2><span class="step-badge">STEP 7</span> Connect everything in main.py</h2>
+      <p>This is the app entry point. It creates the FastAPI app and registers the router so all <code>/users</code> routes become active.</p>
+      <div class="file-label">app/main.py</div>
+      <pre><code>from fastapi import FastAPI
+
+from app.routers.user import router as user_router
+
+app = FastAPI(title="Users API")
+
+app.include_router(user_router)
+
+
+@app.get("/")
+def root():
+    return {"message": "Users API is running"}</code></pre>
+      <ul>
+        <li><code>FastAPI(...)</code> &mdash; creates the app.</li>
+        <li><code>include_router(user_router)</code> &mdash; plugs in the user routes.</li>
+        <li><code>GET /</code> &mdash; a simple root endpoint to confirm the API is running.</li>
+      </ul>
+      <div class="note"><strong>Checkpoint:</strong> your code is complete. Next you prepare the database and run the server.</div>
+    </section>
+    <section id="step8">
+      <h2><span class="step-badge">STEP 8</span> Run database migrations</h2>
+      <p>Your model defines the table in Python, but the real Postgres database still needs that table. Alembic handles this.</p>
+      <h3>8.1 Make sure Postgres is running and the DB exists</h3>
+      <p>Create the database in Postgres if you haven't already (name must match the one in <code>.env</code>).</p>
+
+      <h3>8.2 Apply migrations</h3>
+      <pre><code>alembic upgrade head</code></pre>
+      <p>This applies the migration scripts in <code>alembic/</code> and creates/updates tables (like <code>users</code>).</p>
+      <div class="note"><strong>If you change a model later:</strong> generate a new migration and apply it again.
+        <pre><code>alembic revision --autogenerate -m "describe change"
+alembic upgrade head</code></pre>
+      </div>
+    </section>
+
+    <section id="step9">
+      <h2><span class="step-badge">STEP 9</span> Start the server (execution)</h2>
+      <p>Now run the FastAPI app with Uvicorn.</p>
+      <pre><code>uvicorn app.main:app --reload</code></pre>
+      <ul>
+        <li><code>app.main:app</code> &mdash; means "in <code>app/main.py</code>, use the <code>app</code> object".</li>
+        <li><code>--reload</code> &mdash; auto-restarts when you change code (good for development).</li>
+      </ul>
+      <p>When it starts, the API is usually available at:</p>
+      <pre><code>http://127.0.0.1:8000</code></pre>
+      <div class="note"><strong>Success check:</strong> open <code>http://127.0.0.1:8000/</code> in your browser. You should see:
+        <pre><code>{"message": "Users API is running"}</code></pre>
+      </div>
+    </section>
+
+    <section id="step10">
+      <h2><span class="step-badge">STEP 10</span> Test the API endpoints</h2>
+      <p>The easiest way is to use FastAPI's built-in docs page.</p>
+      <h3>Option A: Use Swagger UI (recommended for beginners)</h3>
+      <p>Open in your browser:</p>
+      <pre><code>http://127.0.0.1:8000/docs</code></pre>
+      <p>You can open any endpoint, click <strong>Try it out</strong>, fill the input, and press <strong>Execute</strong>.</p>
+
+      <h3>Option B: Test with curl (terminal)</h3>
+      <p><strong>1. Create a user</strong></p>
+      <pre><code>curl -X POST "http://127.0.0.1:8000/users/" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Chandu", "age": 22}'</code></pre>
+
+      <p><strong>2. Get all users</strong></p>
+      <pre><code>curl "http://127.0.0.1:8000/users/"</code></pre>
+
+      <p><strong>3. Get one user (id = 1)</strong></p>
+      <pre><code>curl "http://127.0.0.1:8000/users/1"</code></pre>
+
+      <p><strong>4. Update a user</strong></p>
+      <pre><code>curl -X PUT "http://127.0.0.1:8000/users/1" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Chandu Updated", "age": 23}'</code></pre>
+
+      <p><strong>5. Delete a user</strong></p>
+      <pre><code>curl -X DELETE "http://127.0.0.1:8000/users/1"</code></pre>
+
+      <div class="note"><strong>You have completed the full cycle:</strong> created the project &rarr; wrote the code &rarr; migrated the DB &rarr; ran the server &rarr; tested the API.</div>
+    </section>
+
+    <section id="flow">
+      <h2><span class="step-badge">FLOW</span> What happens behind one request</h2>
+      <p>Example: when a client creates a user with <code>POST /users/</code>.</p>
+      <div class="flow">
+        <span class="step">Client sends request</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">FastAPI route</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Pydantic validates</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">get_db() gives session</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Model saves to DB</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">JSON response</span>
+      </div>
+      <ol>
+        <li>Client sends JSON to <code>POST /users/</code>.</li>
+        <li>FastAPI matches the route in <code>app/routers/user.py</code>.</li>
+        <li><code>UserCreate</code> schema validates the input.</li>
+        <li><code>get_db()</code> provides a database session.</li>
+        <li>SQLAlchemy saves a <code>User</code> row to Postgres.</li>
+        <li>FastAPI returns the saved user as JSON (<code>UserResponse</code>).</li>
+      </ol>
+    </section>
+
+    <section id="glossary">
+      <h2><span class="step-badge">REF</span> Quick glossary</h2>
+      <table>
+        <tr><th>Term</th><th>Simple meaning</th></tr>
+        <tr><td><strong>API</strong></td><td>A way for programs to talk to each other over HTTP.</td></tr>
+        <tr><td><strong>Route / Endpoint</strong></td><td>A URL + HTTP method that performs an action (e.g. <code>GET /users</code>).</td></tr>
+        <tr><td><strong>CRUD</strong></td><td>Create, Read, Update, Delete.</td></tr>
+        <tr><td><strong>Model</strong></td><td>Python class mapped to a database table.</td></tr>
+        <tr><td><strong>Schema</strong></td><td>Pydantic class that validates/shapes API data.</td></tr>
+        <tr><td><strong>ORM</strong></td><td>Lets you use Python objects instead of raw SQL.</td></tr>
+        <tr><td><strong>Session</strong></td><td>A temporary DB connection context for a request.</td></tr>
+        <tr><td><strong>Dependency</strong></td><td>Something FastAPI injects into a route (like <code>get_db</code>).</td></tr>
+        <tr><td><strong>Migration</strong></td><td>A versioned database structure change (Alembic).</td></tr>
+        <tr><td><strong>Status code</strong></td><td>Result number: 200 OK, 201 Created, 204 No Content, 404 Not Found.</td></tr>
+      </table>
+    </section>
+
+    <footer>
+      <p>Built from your project files: <code>app/main.py</code>, <code>app/config/database.py</code>, <code>app/models/user.py</code>, <code>app/schemas/user.py</code>, <code>app/routers/user.py</code>.</p>
+      <p>Open this file in any browser and follow the steps from top to bottom.</p>
+    </footer>
+  </div>
+</body>
+</html>
